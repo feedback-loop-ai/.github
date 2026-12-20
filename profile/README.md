@@ -1,74 +1,51 @@
-<p align="center"><img src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/avatar.svg" width="96" alt="Feedback Loop AI — a cycle, closed by the signal coming back"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/hero.svg" width="100%" alt="Feedback Loop AI — Own the loop."></p>
 
-<h1 align="center">Feedback Loop AI</h1>
+<p align="center">
+  <strong>Open-source tools for work you delegate to AI agents.</strong><br>
+  We start with software delivery. You set the rules and decide what ships.
+</p>
 
-<p align="center"><strong>Feedback loops in an AI-native world — the software delivery cycle first.</strong></p>
+## <img align="absmiddle" src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/brokkr.svg" width="30" alt="">&nbsp; [Brokkr](https://github.com/feedback-loop-ai/brokkr) · Delivery
 
-Agents can write code all day. What they cannot do on their own is close the loop: prove the work was verified, reviewed, shipped, and recorded in a form a person can replay and audit. Every project here is one piece of that loop: the engine that runs the cycle, the hands an agent uses to reach real infrastructure, the channels a result ships on. Brokkr is the largest piece. It is not the only one, and the organisation is not built around it — it is built around the loop.
+Choose your agents and keep your workflow in Git. Brokkr compiles it into a plan where one agent writes the patch, your tests check it and another agent reviews it. Replay the journal to see why a change shipped, went back for revision or stopped.
 
-## The loop we mean
+[Run Brokkr](https://github.com/feedback-loop-ai/brokkr/blob/main/docs/guides/quickstart.md) · [v0.20.0 “Bilskirnir”](https://github.com/feedback-loop-ai/brokkr/releases/tag/v0.20.0)
 
-A feedback loop is not a chat with an agent. It is a cycle with stages, and a signal that comes back to where it started:
+## <img align="absmiddle" src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/handfest.svg" width="30" alt="">&nbsp; [Handfest](https://github.com/feedback-loop-ai/handfest) · Permissions
 
-| Stage | Who acts | What comes back |
-|---|---|---|
-| Implement | an agent, in a seat | a diff |
-| Verify | the machine | test, lint, and coverage results — pass or fail, no opinion |
-| Review | an agent, a different one | a ruling with reasons |
-| Ship | the machine | a release the install can verify by checksum |
-| Record | the journal | every result and ruling, replayable |
+Let an agent merge up to five pull requests before 16:00 UTC, provided the checks pass. You sign the rules in controlled English. Handfest enforces them outside the model and records each decision.
 
-The record is the point. Without it the other four stages are anecdotes.
+[See a mandate](https://github.com/feedback-loop-ai/handfest#what-a-handfest-looks-like) · [Build Handfest](https://github.com/feedback-loop-ai/handfest#install)
 
-## Pieces of the loop
+## <img align="absmiddle" src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/swarmail.svg" width="30" alt="">&nbsp; [Swarmail](https://github.com/feedback-loop-ai/swarmail) · Email tests
 
-Three kinds of piece so far. An **engine** runs the cycle and keeps the record. **Hands** are MCP servers — the way an agent acts on a cloud, an identity store, anything with an API — so the verify and ship stages touch real systems, not mocks. **Channels** carry an attested result to the machine that installs it.
+Did the password reset email arrive with a working link? Swarmail gives each test its own SMTP inbox. Tests and agents can wait for the message, extract the link or simulate a delivery failure.
 
-| Project | What it is | Licence | State |
-|---|---|---|---|
-| [**brokkr**](https://github.com/feedback-loop-ai/brokkr) | **Engine.** Deterministic delivery engine for autonomous multi-agent software delivery. An event-sourced phase machine is the outermost layer; agent sessions are leaf effects inside it. Runs you can replay, releases you can prove. | MIT OR Apache-2.0 | [v0.20.0 “Bilskirnir”](https://github.com/feedback-loop-ai/brokkr/releases/tag/v0.20.0) · Rust |
-| [**homebrew-tap**](https://github.com/feedback-loop-ai/homebrew-tap) | **Channel.** Homebrew formulas for Brokkr, rendered from attested releases. | MIT | `brew install feedback-loop-ai/tap/brokkr` |
-| [**scoop-bucket**](https://github.com/feedback-loop-ai/scoop-bucket) | **Channel, retired.** Scoop manifests for Brokkr up to v0.10.0. Windows is not a host from v0.11.0; use WSL2 and a Linux channel. | MIT | retired at v0.10.0 |
-| [**mcp-scaleway**](https://github.com/feedback-loop-ai/mcp-scaleway) | **Hands.** An MCP server for the Scaleway APIs — compute, storage, networking, an agent can reach through a tool call. | MIT | TypeScript |
-| [**mcp-ory-kratos**](https://github.com/feedback-loop-ai/mcp-ory-kratos) | **Hands.** An MCP server for Ory Kratos — identities, sessions, recovery, through the same door. | MIT | TypeScript |
+[Start an inbox](https://github.com/feedback-loop-ai/swarmail/blob/main/docs/guide/quickstart.md) · [Connect an agent](https://github.com/feedback-loop-ai/swarmail/blob/main/docs/agents/setup.md)
 
-## Start here
+## <img align="absmiddle" src="https://raw.githubusercontent.com/feedback-loop-ai/.github/main/brand/mcp.svg" width="30" alt="">&nbsp; MCP servers
 
-To see a whole loop close, end to end, run one delivery through Brokkr — one shell line, and its proof on screen:
+Connect an agent to your infrastructure through the Model Context Protocol (MCP).
 
-```console
-brokkr run --recipe fast --repo . --feature "add one visible improvement" && brokkr runs inspect --run latest
-```
+- [**Scaleway**](https://github.com/feedback-loop-ai/mcp-scaleway#quick-start) — List running instances, take volume snapshots and manage object storage.
+- [**Ory Kratos**](https://github.com/feedback-loop-ai/mcp-ory-kratos#quick-start) — Look up identities, inspect sessions and check email delivery status.
 
-The [quickstart](https://github.com/feedback-loop-ai/brokkr/blob/main/docs/guides/quickstart.md) takes it from install to a shipped run in sixty seconds; the [decision record](https://github.com/feedback-loop-ai/brokkr/tree/main/docs/decisions) is where the engine's rules come from and why. To give an agent hands on your own infrastructure instead, start from one of the MCP servers: each is a small TypeScript project that maps one API onto tools, and the pattern transfers.
+## The loop in practice
 
-## What we believe
+We use Brokkr to build Brokkr. In [108 runs from 3 November to 3 December 2026](https://github.com/feedback-loop-ai/brokkr/blob/06494430ad076064d101755955b35e6bd0ed615c/README.md#a-month-of-real-runs), tests sent work back **18 times** and reviewers sent it back **38 times**. Each time, the agent got a failing test or a review finding to work from.
 
-A feedback loop is only as honest as the principles it runs on. These are ours — each one is a constraint on what we build, not a slogan.
+<details>
+<summary><strong>Our principles and commitments</strong></summary>
 
-- **Open source, permissively.** What we publish, you can use, ship, fork, and outgrow. Software that closes a loop for you should never be the thing that locks you in.
-- **Vendor agnostic.** Which model, which cloud, which identity store is a parameter of the loop, not its foundation. Brokkr drives `claude`, `codex`, `dsh`, or `agy` through the same recipe — an Anthropic, an OpenAI, a DeepSeek/Qwen, or a Google Gemini model, one line apart; an MCP server maps an API, whoever the agent behind the tool call is. When a vendor changes its terms, you change a line, not a system.
-- **Open data.** The journal a run produces, the evidence a release carries, the numbers a decision rests on — documented formats, readable without our tools, yours to publish. Data you can't take with you isn't yours.
-- **Transparency.** Decisions are written down with their reasons, numbered, and kept — including the ones that turned out wrong. The reasoning is public even when the code is the smaller part.
-- **Provenance.** Every artefact says where it came from: a release is attested and checksummed, a pull request names the run that produced it, a result names the ruling it rests on. If you can't trace it, you can't trust it — and neither can we.
-- **Deterministic over stochastic.** Models are stochastic and that's fine — inside a machine that is not. The state machine, the verifier, the record, the release: those are deterministic, replayable, and the same on the second run as the first. Probability belongs in the leaves, never in the trunk.
-- **Critical thinking.** A model's output is a claim, not a result. Claims get verified by something that cannot be persuaded; numbers get reconciled before they're quoted; a confident answer earns the same scrutiny as a hesitant one.
-- **Fairness.** Credit, cost, and blame attach to the work that was actually done, by whoever — or whatever — did it, measured the same way each time. No hidden subsidies, no unpriced labour, no laundering a stochastic guess into a deterministic-looking fact.
-- **Neutrality.** We do not prefer a technology because of where it comes from. A model from Hangzhou gets the same seat, the same charter, and the same scrutiny as one from San Francisco; a cloud in Paris is as first-class as one in Virginia. The pieces already say so — `dsh` beside `claude` in the engine, Scaleway and Ory as the first hands. Neutral today, and built to stay neutral when it becomes inconvenient.
-- **AI, used ethically.** Agents act only within a scope a person authorised, on record, with a person keeping the final word on what ships. We build tools that make people more capable and more accountable, never tools that make accountability disappear.
+- **Human authority.** People set the scope of an agent’s work and keep the final say over what ships.
+- **Independent checks.** We test an agent’s claims and use deterministic rules to decide what happens next.
+- **Choice and neutrality.** We hold [different providers](https://github.com/feedback-loop-ai/brokkr/blob/main/docs/guides/provider-adapters.md) to the same standards. You keep your workflow and records when you change models or infrastructure.
+- **Transparency and fairness.** We publish [decisions and their reasons](https://github.com/feedback-loop-ai/brokkr/tree/main/docs/decisions), document data formats and trace releases to their source. Credit and costs should reflect the work each person or agent did.
+- **Permissive licences.** We commit to keeping every public project under MIT, Apache-2.0 or both. Brokkr, Handfest and Swarmail offer a choice of either licence. Both MCP servers and the [Homebrew tap](https://github.com/feedback-loop-ai/homebrew-tap) use MIT.
+- **Long-term stewardship.** If the organisation succeeds, we intend to transfer governance of these projects to a neutral foundation.
 
-## How we work
-
-- **The machine is the outer loop.** Agents are effects inside a state machine, not the other way round. Nothing an agent says is a result until the machine records it.
-- **Proof over trust.** Releases are attested. Installs verify a checksum before they run anything. The journal is the evidence, not the changelog.
-- **Brokkr builds Brokkr.** Every pull request on the engine goes through the engine, and the run that produced it is linked from the PR. See [`CONTRIBUTING.md`](https://github.com/feedback-loop-ai/brokkr/blob/main/CONTRIBUTING.md).
-- **Rulings are written down.** When a question has two defensible answers, the operator rules and the ruling is a numbered decision in the repo, so the next person can read why instead of asking.
-
-## Commitments
-
-- **Every public repository in this organisation carries a permissive open-source licence.** MIT, Apache-2.0, or both — never copyleft, never source-available, never a licence that changes later. If you can read it here, you can use it, ship it, and fork it.
-- **If the organisation succeeds, the work goes to a foundation.** The long-term commitment is that these projects end up governed by a neutral foundation rather than by whichever company owns the account. That is a stated intent, not a done deed: it is redeemed when there is something worth handing over, and this page is where you hold us to it.
+</details>
 
 ---
 
-<p align="center">Part of CMD Bulgaria LTD · the organisation mark and its rules live in <a href="https://github.com/feedback-loop-ai/.github/tree/main/brand"><code>brand/</code></a></p>
+<p align="center"><sub>Part of CMD Bulgaria LTD · <a href="https://github.com/feedback-loop-ai/.github/tree/main/brand">Brand assets</a></sub></p>
