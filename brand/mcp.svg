@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <title>MCP servers</title>
+  <rect width="32" height="32" rx="7" fill="#12101a"/>
+  <g fill="#12101a" stroke="#6dccfb" stroke-width="2">
+    <path d="M7 16h10a4 4 0 0 0 4-4V9M13 16h4a4 4 0 0 1 4 4v3" fill="none"/>
+    <circle cx="7" cy="16" r="2.5"/>
+    <circle cx="21" cy="8" r="2.5"/>
+    <circle cx="21" cy="24" r="2.5"/>
+  </g>
+</svg>

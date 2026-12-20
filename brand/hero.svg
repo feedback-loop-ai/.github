@@ -1,0 +1,59 @@
+<!-- feedback-loop-ai — organisation hero banner for github.com/feedback-loop-ai. Flat fills, round joins, no gradients, static (reduced-motion safe). Palette: ground #12101a, signal #45e08c, node #7c5cff. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Feedback Loop AI — Own the loop.</title>
+  <desc id="hero-desc">A green arrow loops back to a violet node below the organisation name.</desc>
+
+  <defs>
+    <clipPath id="hero-clip">
+      <rect x="1" y="1" width="958" height="278" rx="18"/>
+    </clipPath>
+    <pattern id="hero-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#28243f" opacity="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Ground card (flat fill + subtle architectural dot grid) -->
+  <g clip-path="url(#hero-clip)">
+    <rect width="960" height="280" fill="#12101a"/>
+    <rect width="960" height="280" fill="url(#hero-grid)"/>
+  </g>
+  <rect x="1" y="1" width="958" height="278" rx="18" fill="none" stroke="#2c2845" stroke-width="1.5"/>
+
+  <!-- Left zone: Stage-loop emblem (scaled 0.43 from 512x512 avatar.svg, centered at 148, 140) -->
+  <g>
+    <circle cx="148" cy="140" r="100" fill="none" stroke="#25213c" stroke-width="1.25" stroke-dasharray="4 7"/>
+    <g transform="translate(37.92, 29.92) scale(0.43)">
+      <path d="M398.66 209.65 A150 150 0 1 0 326.42 388.44" fill="none" stroke="#45e08c" stroke-width="36" stroke-linecap="round"/>
+      <path d="M386.81 356.33L344.17 421.82L308.67 355.07Z" fill="#45e08c" stroke="#45e08c" stroke-width="6" stroke-linejoin="round"/>
+      <circle cx="159.58" cy="141.09" r="22.32" fill="#12101a" stroke="#45e08c" stroke-width="10"/>
+      <circle cx="185.58" cy="388.44" r="22.32" fill="#12101a" stroke="#45e08c" stroke-width="10"/>
+      <circle cx="398.66" cy="209.65" r="46" fill="none" stroke="#7c5cff" stroke-width="10" stroke-opacity="0.32"/>
+      <circle cx="398.66" cy="209.65" r="28.8" fill="#7c5cff"/>
+    </g>
+  </g>
+
+  <!-- Right zone: Wordmark and single hook -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="284" y="106" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#f5f4fb">Feedback Loop <tspan fill="#45e08c">AI</tspan></text>
+    <text x="286" y="161" font-size="40" font-weight="500" letter-spacing="-0.5" fill="#c6c2de">Own the loop.</text>
+  </g>
+
+  <!-- Feedback returns to the violet node. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Forward rail track (origin node -> stages -> right bend) -->
+    <path d="M 298 198 L 876 198 A 17 17 0 0 1 893 215" stroke="#3b365c" stroke-width="3.75"/>
+    <!-- Return signal path (emerald sweeping back toward the origin node) -->
+    <path d="M 893 215 A 17 17 0 0 1 876 232 L 312 232 A 14 14 0 0 1 298 218" stroke="#45e08c" stroke-width="3.75"/>
+    <!-- Return arrow -->
+    <path d="M 291.5 224 L 298 214.5 L 304.5 224 Z" fill="#45e08c" stroke="#45e08c" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Stage nodes on the forward rail -->
+    <circle cx="443" cy="198" r="5.5" fill="#12101a" stroke="#45e08c" stroke-width="3.5"/>
+    <circle cx="587" cy="198" r="5.5" fill="#12101a" stroke="#45e08c" stroke-width="3.5"/>
+    <circle cx="732" cy="198" r="5.5" fill="#12101a" stroke="#45e08c" stroke-width="3.5"/>
+
+    <!-- Origin / return node (violet with static concentric halo) -->
+    <circle cx="298" cy="198" r="11.5" fill="none" stroke="#7c5cff" stroke-width="2.5" stroke-opacity="0.34"/>
+    <circle cx="298" cy="198" r="6.5" fill="#7c5cff" stroke="none"/>
+  </g>
+</svg>
